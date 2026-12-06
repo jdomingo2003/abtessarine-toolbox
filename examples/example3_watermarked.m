@@ -176,69 +176,53 @@ disp('===================================================================');
 % BASELINE ALGORITHM: STRUCTURE-PRESERVING QUATERNION QR
 % =========================================================================
 function [Qq, Rq] = sp_qr_jia(Q)
-%SP_QR_JIA Structure-Preserving Quaternion QR Decomposition.
-%
-%   [Qq, Rq] = SP_QR_JIA(Q) computes the quaternion QR decomposition of a 
-%   quaternion matrix Q based on the symplectic complex isomorphism.
-%
-%   Note: This implementation is mathematically rigorous but computationally 
-%   expensive due to the iterative execution of symplectic Householder 
-%   reflections within MATLAB's interpreted environment.
-
+% Structure-preserving quaternion QR decomposition (Jia et al., 2018).
+% Each step applies a quaternion Householder reflection, written in the
+% complex adjoint representation as I - 2*u*u' - 2*v*v', with v = J*conj(u).
+% The reflection vector is built from the full leading quaternion entry of
+% the working column, so that the whole column below the diagonal is
+% annihilated and the triangular structure of R is preserved.
     [m, n] = size(Q);
-    
-    % 1. Map to complex symplectic matrix (2m x 2n)
     C1 = complex(double(s(Q)), double(x(Q)));
     C2 = complex(double(y(Q)), double(z(Q)));
     Mc = [C1, C2; -conj(C2), conj(C1)];
-    
-    % Initialize orthogonal and upper triangular components
     Rc = Mc;
     Qc = eye(2*m);
-    
-    % 2. Iterative Structure-Preserving Householder Reflections
     for k = 1:n
-        idx1 = k:m; 
-        idx2 = m+k:2*m; 
+        idx1 = k:m;
+        idx2 = m+k:2*m;
         idx = [idx1, idx2];
-        
-        col1 = k:n; 
-        col2 = n+k:2*n; 
+        col1 = k:n;
+        col2 = n+k:2*n;
         cols = [col1, col2];
-        
-        % Extract working column
         x_vec = Rc(idx, k);
         alpha = norm(x_vec);
-        
         if alpha > 1e-14
-            x1_1 = x_vec(1);
-            if abs(x1_1) == 0; phase = 1; else; phase = x1_1 / abs(x1_1); end
-            
-            % Compute symplectic Householder vectors
-            u = x_vec; 
-            u(1) = u(1) + alpha * phase; 
+            % The leading quaternion entry of the column is stored in the
+            % two positions 1 and L+1 of x_vec (complex adjoint layout).
+            L = length(idx1);
+            q1 = sqrt(abs(x_vec(1))^2 + abs(x_vec(L+1))^2);
+            u = x_vec;
+            if q1 == 0
+                u(1) = u(1) + alpha;
+            else
+                u(1)   = u(1)   + alpha * x_vec(1)   / q1;
+                u(L+1) = u(L+1) + alpha * x_vec(L+1) / q1;
+            end
             u = u / norm(u);
-            
-            u1 = u(1:length(idx1)); 
-            u2 = u(length(idx1)+1:end);
+            u1 = u(1:L);
+            u2 = u(L+1:end);
             v = [conj(u2); -conj(u1)];
-            
-            % Apply reflection to the trailing submatrix (R update)
             subR = Rc(idx, cols);
             subR = subR - 2 * u * (u' * subR) - 2 * v * (v' * subR);
             Rc(idx, cols) = subR;
-            
-            % Accumulate orthogonal transformations (Q update)
             subQ = Qc(:, idx);
             subQ = subQ - 2 * (subQ * u) * u' - 2 * (subQ * v) * v';
             Qc(:, idx) = subQ;
         end
     end
-    
-    % 3. Extract and reconstruct quaternion matrices
     R1 = Rc(1:n, 1:n); R2 = Rc(1:n, n+1:2*n);
     Rq = quaternion(real(R1), imag(R1), real(R2), imag(R2));
-    
-    Q1 = Qc(1:m, 1:n); Q2 = Qc(1:m, n+1:2*n);
+    Q1 = Qc(1:m, 1:n); Q2 = Qc(1:m, m+1:m+n);
     Qq = quaternion(real(Q1), imag(Q1), real(Q2), imag(Q2));
 end
