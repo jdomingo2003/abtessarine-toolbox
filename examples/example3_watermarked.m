@@ -12,6 +12,20 @@
 %   To prevent magnitude distortion or energy leakage during the orthogonal
 %   projection, the topological space is forced to its isometric bicomplex 
 %   state (alpha = -1, beta = 1).
+%
+% Watermark Extraction:
+%   The scheme is non-blind: the factors Q and R of the host image are used
+%   at the extraction stage, Z_ext = (Q^H Z_marked - R) / k_adapt. The
+%   watermark is extracted from the marked colour image (three channels
+%   clipped to [0,1], i.e., the real part of the hypercomplex marked image
+%   is discarded), both in double precision and after 8-bit quantization,
+%   and compared with the embedded watermark by means of the PSNR and the
+%   normalized correlation (NC).
+%
+% Output:
+%   Tables of runtimes and PSNR of the marked image, tables of watermark
+%   recovery quality, the figures (saved as fig_watermarking_base_gain_XXX.png)
+%   and the file 'watermarking_results.mat'.
 % =========================================================================
 
 clear; clc; close all;
@@ -79,6 +93,7 @@ for k_idx = 1:length(base_gains)
     % Preallocate arrays for tracking performance metrics
     time_tess_arr = zeros(size(resolutions));
     time_quat_arr = zeros(size(resolutions));
+    WM = zeros(numel(resolutions), 8);   % Watermark recovery metrics
     
     for r_idx = 1:length(resolutions)
         res = resolutions(r_idx);
@@ -132,6 +147,28 @@ for k_idx = 1:length(base_gains)
         psnr_tess = 10 * log10(1 / mean((I_host(:) - I_rec_tess(:)).^2));
         psnr_quat = 10 * log10(1 / mean((I_host(:) - I_rec_quat(:)).^2));
         current_speedup = time_quat / time_tess;
+
+        % -----------------------------------------------------------------
+        % WATERMARK EXTRACTION (not included in the timings)
+        % -----------------------------------------------------------------
+        Zr = zeros(res,res);
+        I_wm_rgb = cat(3, R_w, G_w, B_w);
+        for q_idx = 1:2
+            if q_idx == 1                % Double precision marked image
+                It = I_rec_tess;  Iq = I_rec_quat;
+            else                         % 8-bit quantized marked image
+                It = im2double(im2uint8(I_rec_tess));
+                Iq = im2double(im2uint8(I_rec_quat));
+            end
+            E_t = Q_t' * abtessarine(Zr, It(:,:,1), It(:,:,2), It(:,:,3)) - R_t;
+            W_ext_t = cat(3, E_t.B, E_t.C, E_t.D) / k_adaptive;
+            E_q = Q_q' * quaternion(Zr, Iq(:,:,1), Iq(:,:,2), Iq(:,:,3)) - R_q;
+            W_ext_q = cat(3, x(E_q), y(E_q), z(E_q)) / k_adaptive;
+            [p_t, nc_t] = wm_quality(I_wm_rgb, W_ext_t);
+            [p_q, nc_q] = wm_quality(I_wm_rgb, W_ext_q);
+            WM(r_idx, (q_idx-1)*4 + (1:4)) = [p_t, p_q, nc_t, nc_q];
+        end
+        clear E_t E_q W_ext_t W_ext_q
         
         time_tess_arr(r_idx) = time_tess;
         time_quat_arr(r_idx) = time_quat;
@@ -142,7 +179,18 @@ for k_idx = 1:length(base_gains)
         % Thermal cooldown between iterations
         pause(2); 
     end
+    fprintf('------------------------------------------------------------------------------------------\n');
+    fprintf(' WATERMARK RECOVERY (extracted vs. embedded watermark)\n');
+    fprintf('                  |       Double precision marked image       |        8-bit quantized marked image\n');
+    fprintf(' Res (N)  | k_adapt | PSNR Tess | PSNR Quat |  NC Tess |  NC Quat | PSNR Tess | PSNR Quat |  NC Tess |  NC Quat\n');
+    for r_idx = 1:length(resolutions)
+        fprintf(' %4dx%-4d| %7.4f | %9.2f | %9.2f | %8.4f | %8.4f | %9.2f | %9.2f | %8.4f | %8.4f\n', ...
+            resolutions(r_idx), resolutions(r_idx), current_base_k*(256/resolutions(r_idx)), WM(r_idx,:));
+    end
     fprintf('------------------------------------------------------------------------------------------\n\n');
+    results(k_idx) = struct('base_gain', current_base_k, 'resolutions', resolutions, ...
+        'time_tess', time_tess_arr, 'time_quat', time_quat_arr, 'wm_recovery', WM); %#ok<SAGROW>
+    save('watermarking_results.mat', 'results');
     
     % -----------------------------------------------------------------
     % 5. Visualization
@@ -166,6 +214,9 @@ for k_idx = 1:length(base_gains)
     set(gca, 'FontSize', 12, 'XTick', resolutions);
     
     drawnow;
+    % Save the figure with the name used in the paper (e.g., gain 0.01 -> 001)
+    exportgraphics(gcf, sprintf('fig_watermarking_base_gain_%03d.png', round(current_base_k*100)), ...
+                   'Resolution', 150);
 end
 
 disp('===================================================================');
@@ -225,4 +276,13 @@ function [Qq, Rq] = sp_qr_jia(Q)
     Rq = quaternion(real(R1), imag(R1), real(R2), imag(R2));
     Q1 = Qc(1:m, 1:n); Q2 = Qc(1:m, m+1:m+n);
     Qq = quaternion(real(Q1), imag(Q1), real(Q2), imag(Q2));
+end
+
+
+function [p, nc] = wm_quality(W_ref, W_ext)
+% PSNR and normalized correlation between the embedded and extracted
+% watermarks (extracted values clipped to the valid range [0,1]).
+    W_ext = max(0, min(1, W_ext));
+    p  = 10 * log10(1 / mean((W_ref(:) - W_ext(:)).^2));
+    nc = sum(W_ref(:) .* W_ext(:)) / (norm(W_ref(:)) * norm(W_ext(:)));
 end
