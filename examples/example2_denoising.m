@@ -9,10 +9,16 @@
 %   quaternion SVD algorithm (yielding a prohibitive O((2N)^3) complexity).
 %
 % Key Mathematical Concept:
-%   To preserve fine high-frequency stellar details and cosmic structures 
-%   as resolution scales up, an adaptive intrinsic rank truncation strategy 
-%   is implemented. This mathematically forces a continuous improvement of 
-%   the reconstruction fidelity (PSNR) across higher resolutions.
+%   The truncation rank k is fixed for each resolution and increases with
+%   the image size (k = 20, 30, 40, 50, 100, 200), so that fine details are
+%   preserved as the resolution grows. In addition, a rank sweep at a fixed
+%   resolution and for each noise level analyzes the contribution of the
+%   truncation rank to the PSNR independently of the resolution.
+%
+% Output:
+%   Tables of runtimes and PSNR, the figures of runtime versus resolution
+%   (saved as fig_denoising_Carina_var_XXX.png), the rank sweep (saved as
+%   fig_denoising_rank_sweep.png) and the file 'denoising_results.mat'.
 % =========================================================================
 
 clear; clc; close all;
@@ -47,9 +53,16 @@ I_base = im2double(I_raw);
 noise_variances = [0.01, 0.05, 0.10];                   % AWGN low, medium, and high variances
 resolutions     = [256, 512, 768, 1024, 2048, 4096];    % Spatial scaling vector
 
-% ADAPTIVE INTRINSIC RANK: Logarithmic expansion of truncation rank 'k' with
-% physical resolution to safeguard high-frequency data structures from over-smoothing.
+% Truncation rank fixed for each resolution (increasing with the image size)
 k_array         = [20, 30, 40, 50, 100, 200]; 
+
+% Rank sweep at a fixed resolution (Section 6 of this script)
+sweep_res = 2048;
+sweep_ks  = [10, 25, 50, 100, 150, 200, 300, 400];
+
+nV = length(noise_variances);  nR = length(resolutions);
+T_tess = zeros(nV, nR);  T_quat = zeros(nV, nR);
+P_tess = zeros(nV, nR);  P_quat = zeros(nV, nR);
 
 % -------------------------------------------------------------------------
 % 4. Main Benchmark Loop
@@ -141,6 +154,8 @@ for v_idx = 1:length(noise_variances)
         
         time_tess_arr(r_idx) = total_tess_time;
         time_quat_arr(r_idx) = total_quat_time;
+        T_tess(v_idx, r_idx) = total_tess_time;  T_quat(v_idx, r_idx) = total_quat_time;
+        P_tess(v_idx, r_idx) = psnr_tess;        P_quat(v_idx, r_idx) = psnr_quat;
         
         fprintf(' %4dx%d | %4d | %13.2f | %13.2f | %14.2f | %14.2f | %6.2fx \n', ...
                 M, N, truncation_k, total_tess_time, total_quat_time, psnr_tess, psnr_quat, current_speedup);
@@ -165,14 +180,73 @@ for v_idx = 1:length(noise_variances)
     
     xlabel('Image Resolution (N \times N)', 'FontSize', 12, 'FontWeight', 'bold');
     ylabel('Execution Time (seconds)', 'FontSize', 12, 'FontWeight', 'bold');
-    title(sprintf('Dense SVD Computation Time vs Scalability\n(AWGN Variance = %.2f | Adaptive Rank)', current_var), 'FontSize', 14);
+    title(sprintf('Dense SVD Computation Time vs Scalability\n(AWGN Variance = %.2f | Rank k fixed per resolution)', current_var), 'FontSize', 14);
     
     grid on; 
     legend('Location', 'northwest', 'FontSize', 12); 
     set(gca, 'FontSize', 12);
-    
     drawnow; 
+    % Save the figure with the name used in the paper (e.g., var 0.01 -> 001)
+    exportgraphics(gcf, sprintf('fig_denoising_Carina_var_%03d.png', round(current_var*100)), ...
+                   'Resolution', 150);
 end
+
+% -------------------------------------------------------------------------
+% 6. Rank Sweep at Fixed Resolution
+% -------------------------------------------------------------------------
+% The SVD of each noisy image is computed once per method, and the image is
+% reconstructed for several truncation ranks k.
+fprintf('==========================================================================================\n');
+fprintf(' RANK SWEEP: Resolution = %d x %d\n', sweep_res, sweep_res);
+fprintf('==========================================================================================\n');
+I_rgb = imresize(I_base, [sweep_res, sweep_res]);
+PS_tess = zeros(nV, numel(sweep_ks));  PS_quat = zeros(nV, numel(sweep_ks));
+for v_idx = 1:nV
+    current_var = noise_variances(v_idx);
+    rng(42);
+    I_noisy = max(0, min(1, I_rgb + sqrt(current_var) * randn(sweep_res, sweep_res, 3)));
+    R_n = I_noisy(:,:,1); G_n = I_noisy(:,:,2); B_n = I_noisy(:,:,3);
+    Zs = zeros(sweep_res);
+
+    [U_t, S_t, V_t] = svd(abtessarine(Zs, R_n, G_n, B_n), 'econ');
+    [U_q, S_q, V_q] = qsvd_sp_full(quaternion(Zs, R_n, G_n, B_n));
+
+    fprintf(' AWGN Variance = %.2f\n', current_var);
+    fprintf('   k   | Tess PSNR (dB) | Quat PSNR (dB)\n');
+    for k_idx = 1:numel(sweep_ks)
+        kk = sweep_ks(k_idx);
+        % Tessarine truncation (same procedure as in the main benchmark)
+        S_A = S_t.A; S_C = S_t.C;
+        S_A(kk+1:end, kk+1:end) = 0;  S_C(kk+1:end, kk+1:end) = 0;
+        Zr = U_t * abtessarine(S_A, Zs, S_C, Zs) * V_t';
+        I_t = cat(3, max(0,min(1,Zr.B)), max(0,min(1,Zr.C)), max(0,min(1,Zr.D)));
+        % Quaternion truncation
+        Sq = S_q;  Sq(kk+1:end, kk+1:end) = 0;
+        Zq = U_q * Sq * V_q';
+        I_q = cat(3, max(0,min(1,x(Zq))), max(0,min(1,y(Zq))), max(0,min(1,z(Zq))));
+        PS_tess(v_idx, k_idx) = 10 * log10(1 / mean((I_rgb(:) - I_t(:)).^2));
+        PS_quat(v_idx, k_idx) = 10 * log10(1 / mean((I_rgb(:) - I_q(:)).^2));
+        fprintf('  %4d | %14.2f | %14.2f\n', kk, PS_tess(v_idx, k_idx), PS_quat(v_idx, k_idx));
+    end
+    fprintf('\n');
+    clear U_t S_t V_t U_q S_q V_q Zr Zq
+end
+
+figure('Name', 'Rank sweep', 'Color', 'w', 'Position', [150, 150, 750, 500]);
+mk = {'-o', '-s', '-^'};
+for v_idx = 1:nV
+    plot(sweep_ks, PS_tess(v_idx,:), mk{v_idx}, 'LineWidth', 2, 'MarkerSize', 8, ...
+        'DisplayName', sprintf('\\sigma^2 = %.2f', noise_variances(v_idx)));
+    hold on;
+end
+xlabel('Truncation Rank (k)', 'FontSize', 12, 'FontWeight', 'bold');
+ylabel('PSNR (dB)', 'FontSize', 12, 'FontWeight', 'bold');
+title(sprintf('PSNR vs Truncation Rank (%d x %d, \\alpha\\beta-Tessarine)', sweep_res, sweep_res), 'FontSize', 14);
+grid on; legend('Location', 'best', 'FontSize', 12); set(gca, 'FontSize', 12);
+exportgraphics(gcf, 'fig_denoising_rank_sweep.png', 'Resolution', 150);
+
+save('denoising_results.mat', 'noise_variances', 'resolutions', 'k_array', ...
+     'T_tess', 'T_quat', 'P_tess', 'P_quat', 'sweep_res', 'sweep_ks', 'PS_tess', 'PS_quat');
 
 disp('===================================================================');
 disp('  ALL DENSE BENCHMARKS COMPLETED SUCCESSFULLY!                     ');
