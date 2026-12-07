@@ -6,7 +6,7 @@ function Z_out = sqrtm(X)
 %   IMPLEMENTATION STRATEGY & HPC OPTIMIZATIONS:
 %   - Isomorphic LAPACK Delegation: Instead of executing an iterative Taylor 
 %     expansion or Newton-Raphson method in 8D, the algorithm uses an unrolled 
-%     Cayley-Dickson idempotent decomposition. The 8-dimensional manifold is 
+%     idempotent decomposition. The 8-dimensional manifold is 
 %     mapped onto four concurrent complex matrices. These are processed natively 
 %     by LAPACK's highly optimized complex Schur decomposition.
 %   - Memory Footprint Reduction (Direct Injection): Intermediate variables 

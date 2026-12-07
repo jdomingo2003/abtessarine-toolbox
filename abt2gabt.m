@@ -1,7 +1,8 @@
 function x = abt2gabt(x1, x2)
 % ABT2GABT Constructs a generalized abtessarine (8D) from 4D abtessarine objects.
 %   X = abt2gabt(X1, X2) creates an 8D hypercomplex matrix using the
-%   Cayley-Dickson construction form: X = X1 + X2 * epsilon.
+%   doubling construction X = X1 + X2 * epsilon, where epsilon^2 = -1 commutes
+%   with i, j and k (the resulting 8D algebra is commutative and associative).
 %
 %   If X2 is not provided, it pads the secondary 4D components with zeros,
 %   safely promoting the 4D object to the 8D space.

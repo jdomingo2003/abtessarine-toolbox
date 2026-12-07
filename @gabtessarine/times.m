@@ -2,18 +2,18 @@ function Z = times(X, Y)
 % TIMES Overloads the element-wise multiplication operator (.*) for gabtessarine.
 %
 %   Z = X .* Y performs the 8-dimensional hypercomplex product element-by-element.
-%   This function applies the Cayley-Dickson topological rules using Hadamard 
+%   This function applies the 8D multiplication rules (commutative and associative) using Hadamard 
 %   products (.*) on the underlying matrices, natively supporting spatial 
 %   broadcasting for signal and image processing.
 %
 %   IMPLEMENTATION STRATEGY & HPC OPTIMIZATIONS:
-%   - Spatially Vectorized Broadcasting: By mapping the 8D non-commutative 
+%   - Spatially Vectorized Broadcasting: By mapping the 8D 
 %     multiplication rules over native element-wise operators, the algorithm 
 %     processes N-dimensional spatial grids (e.g., images) in parallel, 
 %     avoiding scalar loops.
 %   - Algorithmic Pruning (Direct Injection): For mixed-dimensional products 
 %     (4D .* 8D), orthogonal null-spaces are symbolically pruned from the 
-%     unrolled Cayley-Dickson equations. This reduces the computational 
+%     unrolled 8D product equations. This reduces the computational 
 %     complexity from 64 distinct Hadamard products to just 32, effectively 
 %     doubling throughput and halving L1 cache pressure.
 
@@ -112,7 +112,7 @@ function Z = times(X, Y)
         YA1 = Y.A1; YA2 = Y.A2; YB1 = Y.B1; YB2 = Y.B2;
         YC1 = Y.C1; YC2 = Y.C2; YD1 = Y.D1; YD2 = Y.D2;
         
-        % --- UNROLLED CAYLEY-DICKSON CONSTRUCTION WITH HADAMARD OP ---
+        % --- UNROLLED 8D PRODUCT WITH HADAMARD OP ---
         M1_1 = XA1.*YA1 - XA2.*YA2 + alpha.*(XB1.*YB1) - alpha.*(XB2.*YB2);
         M1_2 = XA1.*YA2 + XA2.*YA1 + alpha.*(XB1.*YB2) + alpha.*(XB2.*YB1);
         M1_3 = XA1.*YB1 - XA2.*YB2 + XB1.*YA1 - XB2.*YA2;

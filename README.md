@@ -6,9 +6,9 @@
 ## Overview
 The **abtessarine_Toolbox** is a high-performance, object-oriented MATLAB library designed for the analysis and manipulation of commutative hypercomplex algebras. 
 
-This toolbox provides a robust computational framework for **$(\beta)$-tessarines** ($\alpha \in \mathbb{R}\setminus\{0\}, \beta > 0$), a 4-dimensional hypercomplex algebra that encompasses generalized Segre's quaternions (GSQ) and elliptic quaternions as particular cases. Unlike traditional non-commutative quaternions, tessarines preserve both commutativity and associativity, which significantly enhances their compatibility with advanced linear algebra methods and spectral theory. 
+This toolbox provides a robust computational framework for **$(\alpha\beta)$-tessarines** ($\alpha \in \mathbb{R}\setminus\{0\}, \beta > 0$), a 4-dimensional hypercomplex algebra that encompasses generalized Segre's quaternions (GSQ) and elliptic quaternions as particular cases. Unlike traditional non-commutative quaternions, tessarines preserve both commutativity and associativity, which significantly enhances their compatibility with advanced linear algebra methods and spectral theory. 
 
-Furthermore, the toolbox extends this mathematical framework to an 8-dimensional algebra known as **generalized $(\alpha\beta)$-tessarines** ($\mathbb{G}_{\alpha\beta}$) via the Cayley-Dickson construction ($x = x_1 + x_2 \epsilon$, where $\epsilon^2 = -1$).
+Furthermore, the toolbox extends this mathematical framework to an 8-dimensional algebra known as **generalized $(\alpha\beta)$-tessarines** ($\mathbb{G}_{\alpha\beta}$) via the doubling construction $x = x_1 + x_2 \epsilon$, where $x_1, x_2$ are $(\alpha\beta)$-tessarines and $\epsilon$ is an additional unit with $\epsilon^2 = -1$ that commutes with $i$, $j$ and $k$ (Definition 9 of Jiménez-López et al.). Since $\epsilon$ commutes with the generators, the resulting 8-dimensional algebra is also **commutative and associative**.
 
 ## 📂 Repository Structure
 
@@ -185,7 +185,7 @@ To maintain a clean architecture, the toolbox is structured into core classes, r
 * **Environment:** `setabtessarine` (Global topological parameter configuration) and `getabtessarine` (Environment retrieval).
 * **Generators:** `abtzeros` and `gabtzeros` (Zero-cost memory allocation), `abteye` and `gabteye` (Identity matrices), `abtones` (Array of ones).
 * **Stochastic Arrays:** Uniform (`abtrand`, `gabtrand`) and normally distributed (`abtrandn`, `gabtrandn`) random array generators.
-* **8D Assembly:** `abt2gabt` (Constructs 8D Cayley-Dickson matrices directly from 4D arrays).
+* **8D Assembly:** `abt2gabt` (Constructs 8D matrices $X = X_1 + X_2\epsilon$ directly from 4D arrays).
 * **Positive Definite Systems:** `abtpdm` (Generates strictly positive-definite hypercomplex matrices for stability in factorizations).
 
 ### 2. Advanced Matrix Factorizations & Spectral Theory
@@ -308,10 +308,10 @@ SqMat_herm = SqMat + SqMat';
 [V_sub, D_sub] = eigs(SqMat_herm, 2);
 ```
 
-### 5. 8D Generalized Tessarines (Cayley-Dickson Construction)
-The toolbox seamlessly expands to 8-dimensional non-commutative and non-associative algebras via the `@gabtessarine` class. 
+### 5. 8D Generalized Tessarines (Doubling Construction)
+The toolbox seamlessly expands to the 8-dimensional generalized $(\alpha\beta)$-tessarine algebra via the `@gabtessarine` class. Each element is written as $x = x_1 + x_2 \epsilon$, where $x_1, x_2$ are $(\alpha\beta)$-tessarines and $\epsilon^2 = -1$ commutes with $i$, $j$ and $k$; hence, the 8D product is commutative and associative. 
 
-⚠️ **Mathematical Constraint:** The 8D Cayley-Dickson generalization is only mathematically defined when the structural parameter $\alpha$ is strictly positive.
+⚠️ **Mathematical Constraint:** The 8D generalization is only defined when the structural parameter $\alpha$ is strictly positive.
 
 ```matlab
 % Reconfigure environment for 8D support (alpha > 0)
@@ -327,7 +327,7 @@ h8 = gabtessarine(1, 2, 3, 4, 5, 6, 7, 8); % 8 real components
 H8 = gabteye(3);
 
 % 3. Generalized 8D Matrix Operations
-% The toolbox automatically handles the non-commutative rules internally
+% The toolbox automatically handles the 8D multiplication rules internally
 Res_add  = G8 + H8;
 Res_mult = G8 * H8;        % 8D Matrix multiplication
 G8_inv   = inv(G8);        % 8D Matrix inverse
@@ -357,7 +357,7 @@ We deliberately avoid low-resolution "toy" examples. To truly test memory limits
 
 > 💡 **Why this matters (The Carina Nebula Test):** > Processing the *Carina Nebula* (~123 megapixels) with traditional **quaternion** algorithms requires generating a massive $29150 \times 16882$ complex matrix. This consumes **~7.33 GB of RAM** just to store the inputs, frequently crashing standard workstations with Out-Of-Memory (OOM) errors. 
 > 
-> By leveraging the idempotent representation of commutative **tessarines**, this toolbox mathematically decouples the problem. This **cuts the memory footprint by more than half**, enabling ultra-high-resolution tensor processing on standard commodity hardware.
+> By leveraging the idempotent representation of commutative **tessarines**, this toolbox mathematically decouples the problem. This **halves the storage required for the matrix representation**, enabling ultra-high-resolution image processing on standard commodity hardware.
 
 ## Theoretical Background and Citation
 This software is the computational implementation of the theoretical methods described in the accompanying research paper. The algorithms strictly follow the algebraic rules and properties derived for $(\alpha\beta)$-tessarine spectral theory, including eigendecompositions, isomorphisms, and least squares problem solvers.

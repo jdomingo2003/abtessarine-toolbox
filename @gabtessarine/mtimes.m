@@ -11,7 +11,7 @@ function Z = mtimes(X, Y)
 %     MATLAB's JIT compiler to delegate the dense matrix multiplication 
 %     directly to underlying BLAS libraries before applying scalar scaling, 
 %     preventing the allocation of intermediate memory arrays.
-%   - Cayley-Dickson Unrolling: The 64 fundamental block products are 
+%   - 8D Product Unrolling: The 64 fundamental block products are 
 %     algebraically unrolled to bypass loop overhead.
 
 %   See also TIMES, KRON.
@@ -120,7 +120,7 @@ function Z = mtimes(X, Y)
         YA1 = Y.A1; YA2 = Y.A2; YB1 = Y.B1; YB2 = Y.B2;
         YC1 = Y.C1; YC2 = Y.C2; YD1 = Y.D1; YD2 = Y.D2;
 
-        % --- UNROLLED CAYLEY-DICKSON CONSTRUCTION ---
+        % --- UNROLLED 8D PRODUCT (epsilon commutes with i, j, k) ---
         % Incorporates ε^2 = -1 directly into the signs (-XA2*YA2, etc.)
         M1_1 = XA1*YA1 - XA2*YA2 + alpha*(XB1*YB1) - alpha*(XB2*YB2);
         M1_2 = XA1*YA2 + XA2*YA1 + alpha*(XB1*YB2) + alpha*(XB2*YB1);

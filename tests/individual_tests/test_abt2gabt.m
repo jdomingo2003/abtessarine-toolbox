@@ -1,6 +1,6 @@
 % =========================================================================
 % abtessarine_Toolbox - Test Script
-% Application: Assembly from 4D to 8D via Cayley-Dickson Construction
+% Application: Assembly from 4D to 8D via the doubling construction X = X1 + X2*epsilon
 % =========================================================================
 % This script verifies the correct mapping and mathematical operator 
 % overloading between the 4D (@abtessarine) and 8D (@gabtessarine) classes.
