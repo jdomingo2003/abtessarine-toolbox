@@ -1,12 +1,12 @@
 % =========================================================================
 % EXAMPLE 1, Experiment I: 
-% Color Image In-painting via Hypercomplex Truncated SVD 
+% Color Image In-painting via Iterative Low-Rank Approximation
 % (Algorithmic Stabilization on High-Frequency Textures)
 % =========================================================================
 % Description:
-%   This script analyzes the stabilization behavior of hypercomplex SVD solvers 
-%   at high truncation ranks (k >= 150) utilizing a highly chaotic, textured 
-%   dataset. It demonstrates how native spatial dimensions enable the abtessarine 
+%   This script analyzes the behavior of hypercomplex SVD solvers on the
+%   high-resolution 'San Francisco' image (7952 x 5304 pixels), including
+%   high truncation ranks (k >= 150). It demonstrates how native spatial dimensions enable the abtessarine 
 %   toolbox to safely transition to dense LAPACK solvers (bounding computation 
 %   time), while the inflated quaternion isomorphism remains trapped in iterative 
 %   orthogonalization routines.
@@ -22,7 +22,7 @@
 clear; clc; close all;
 
 disp('===================================================================');
-disp('  [SVT IN-PAINTING BENCHMARK: ALGORITHMIC STABILIZATION]           ');
+disp('  [IN-PAINTING BENCHMARK: ALGORITHMIC STABILIZATION]           ');
 disp('===================================================================');
 
 % -------------------------------------------------------------------------
@@ -37,11 +37,11 @@ fprintf('-> Topological environment successfully configured: alpha = %.1f, beta 
 % -------------------------------------------------------------------------
 % 2. Load Textured High-Resolution Image (No Resizing)
 % -------------------------------------------------------------------------
-disp('-> Loading high-texture dataset (Autumn Forest)...');
+disp('-> Loading high-resolution dataset (San Francisco)...');
 try
-    I_raw = imread('Autumn_Forest.jpg'); 
+    I_raw = imread('San_Francisco.jpg'); 
 catch
-    I_raw = imread('Autumn_Forest.png'); 
+    I_raw = imread('San_Francisco.png'); 
 end
 
 I_rgb = im2double(I_raw); 
@@ -56,7 +56,7 @@ fprintf('   Quaternion Isomorphic Matrix size: %d x %d\n\n', 2*M, 2*N);
 % Define missing data rates representing different damage levels
 missing_rates = [0.05, 0.10, 0.20]; 
 
-% Adaptive iterations mapped to the damage level to prevent overfitting
+% Number of iterations for each damage level (see tests/convergence_inpainting.m)
 iters_array   = [5, 10, 15]; 
 
 % High truncation ranks used to observe solver heuristics and the plateau effect
@@ -72,7 +72,7 @@ for scenario = 1:length(missing_rates)
     current_iters   = iters_array(scenario);
     
     fprintf('==========================================================================================\n');
-    fprintf(' EXPERIMENT %d: Missing Rate = %.0f%% | Adaptive Iterations = %d\n', scenario, current_missing*100, current_iters);
+    fprintf(' EXPERIMENT %d: Missing Rate = %.0f%% | Iterations = %d\n', scenario, current_missing*100, current_iters);
     fprintf('==========================================================================================\n');
     
     rng(42); % Set random seed for reproducible masking across execution runs
@@ -82,8 +82,11 @@ for scenario = 1:length(missing_rates)
     time_tess_arr = zeros(size(rank_ks));
     time_quat_arr = zeros(size(rank_ks));
     speedup_arr   = zeros(size(rank_ks));
+    psnr_tess_arr = zeros(size(rank_ks));  psnr_quat_arr = zeros(size(rank_ks));
+    psnrm_tess_arr = zeros(size(rank_ks)); psnrm_quat_arr = zeros(size(rank_ks));
+    Miss3 = repmat(~Mask, [1 1 3]);         % Missing pixels (all channels)
     
-    fprintf('  k   | Tess Time (s) | Quat Time (s) | Tess PSNR (dB) | Quat PSNR (dB) | Speedup \n');
+    fprintf('  k   | Tess Time (s) | Quat Time (s) | Tess PSNR (dB) | Quat PSNR (dB) | Tess PSNR miss | Quat PSNR miss | Speedup \n');
     fprintf('------------------------------------------------------------------------------------------\n');
     
     for idx = 1:length(rank_ks)
@@ -147,14 +150,22 @@ for scenario = 1:length(missing_rates)
         mse_quat = mean((I_rgb(:) - I_rec_quat(:)).^2); 
         psnr_quat = 10 * log10(1 / mse_quat);
         
+        % PSNR computed over the missing pixels only
+        err_tess = (I_rgb - I_rec_tess).^2;
+        err_quat = (I_rgb - I_rec_quat).^2;
+        psnrm_tess = 10 * log10(1 / mean(err_tess(Miss3)));
+        psnrm_quat = 10 * log10(1 / mean(err_quat(Miss3)));
+        
         current_speedup = time_quat / time_tess;
         
         time_tess_arr(idx) = time_tess; 
         time_quat_arr(idx) = time_quat; 
         speedup_arr(idx) = current_speedup;
+        psnr_tess_arr(idx) = psnr_tess;   psnr_quat_arr(idx) = psnr_quat;
+        psnrm_tess_arr(idx) = psnrm_tess; psnrm_quat_arr(idx) = psnrm_quat;
         
-        fprintf(' %4d | %13.2f | %13.2f | %14.2f | %14.2f | %6.2fx \n', ...
-                rank_k, time_tess, time_quat, psnr_tess, psnr_quat, current_speedup);
+        fprintf(' %4d | %13.2f | %13.2f | %14.2f | %14.2f | %14.2f | %14.2f | %6.2fx \n', ...
+                rank_k, time_tess, time_quat, psnr_tess, psnr_quat, psnrm_tess, psnrm_quat, current_speedup);
                 
         % -----------------------------------------------------------------
         % THERMAL & MEMORY COOLDOWN
@@ -162,6 +173,11 @@ for scenario = 1:length(missing_rates)
         pause(30); 
     end
     fprintf('------------------------------------------------------------------------------------------\n\n');
+    results(scenario) = struct('missing_rate', current_missing, 'iterations', current_iters, ...
+        'rank_ks', rank_ks, 'time_tess', time_tess_arr, 'time_quat', time_quat_arr, ...
+        'speedup', speedup_arr, 'psnr_tess', psnr_tess_arr, 'psnr_quat', psnr_quat_arr, ...
+        'psnr_missing_tess', psnrm_tess_arr, 'psnr_missing_quat', psnrm_quat_arr); %#ok<SAGROW>
+    save('inpainting_San_Francisco_results.mat' , 'results');
     
     % -----------------------------------------------------------------
     % 5. Visualization
@@ -178,7 +194,7 @@ for scenario = 1:length(missing_rates)
         
     xlabel('Truncation Rank (k)', 'FontSize', 13, 'FontWeight', 'bold');
     ylabel('Total Execution Time (seconds)', 'FontSize', 13, 'FontWeight', 'bold');
-    title(sprintf('In-painting Computation Time vs Rank k (Autumn Forest)\n(Missing Data: %.0f%% | Iters: %d)', current_missing*100, current_iters), ...
+    title(sprintf('In-painting Computation Time vs Rank k (San Francisco)\n(Missing Data: %.0f%% | Iters: %d)', current_missing*100, current_iters), ...
         'FontSize', 14);
         
     grid on; 
