@@ -1,6 +1,6 @@
 # abtessarine_Toolbox
 
-**Version:** 1.0.0 (SoftwareX Submission)
+**Version:** 1.1.0
 **Date:** 11-Apr-2026
 
 ## Overview
@@ -156,6 +156,19 @@ To maintain a clean architecture, the toolbox is structured into core classes, r
     * 📄 [`test_getabtessarine.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/individual_tests/test_getabtessarine.m)
     * 📄 [`test_setabtessarine.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/individual_tests/test_setabtessarine.m)
     </details>
+
+  * <details>
+    <summary><b>Numerical verification scripts</b> <i>(Accuracy tests and benchmarks reported in the paper)</i></summary>
+
+    | Script | Description |
+    | :--- | :--- |
+    | [`test_factorization_accuracy.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/test_factorization_accuracy.m) | Relative reconstruction and unitarity errors of the Cholesky and QR factorizations, for both signs of $\alpha$ and for well- and ill-conditioned matrices. |
+    | [`example_tensor_interpretation.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/example_tensor_interpretation.m) | Numerical verification of the tensor interpretation of the toolbox (tensor-tensor $\star_M$-product, SVD and QR). |
+    | [`benchmark_qr_factorization.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/benchmark_qr_factorization.m) | Runtime and accuracy of the QR factorization alone, compared with SP-QR, QTFM and LAPACK on the complex adjoint (algebra vs. implementation speedup). |
+    | [`benchmark_reduced_biquaternions.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/benchmark_reduced_biquaternions.m) | Comparison of the toolbox ($\alpha=-1$, $\beta=1$) with a direct reduced biquaternion implementation (overhead and agreement of results). |
+    | [`convergence_inpainting.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/tests/convergence_inpainting.m) | Convergence study of the iterative in-painting algorithm (justification of the number of iterations). |
+
+    </details>
   </details>
 
 * <details>
@@ -163,8 +176,8 @@ To maintain a clean architecture, the toolbox is structured into core classes, r
 
   | Script | Description |
   | :--- | :--- |
-  | [`example11_inpainting_San_Francisco.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example11_inpainting_San_Francisco.m) | **Color Image In-painting (Exp I):** Recovers missing pixels in severely damaged images using a Hypercomplex Singular Value Thresholding (SVT) algorithm. |
-  | [`example12_inpainting_Autumn_Forest.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example12_inpainting_Autumn_Forest.m) | **Color Image In-painting (Exp II):** Recovers missing pixels in severely damaged images using a Hypercomplex Singular Value Thresholding (SVT) algorithm. |
+  | [`example11_inpainting_San_Francisco.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example11_inpainting_San_Francisco.m) | **Color Image In-painting (Exp I):** Recovers missing pixels in severely damaged images using an iterative low-rank approximation (hard-impute) algorithm based on truncated hypercomplex SVDs. |
+  | [`example12_inpainting_Autumn_Forest.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example12_inpainting_Autumn_Forest.m) | **Color Image In-painting (Exp II):** Recovers missing pixels in severely damaged images using an iterative low-rank approximation (hard-impute) algorithm based on truncated hypercomplex SVDs. |
   | [`example2_denoising.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example2_denoising.m) | **Global Image Denoising:** Removes Additive White Gaussian Noise (AWGN) from high-resolution images using exact, dense SVD factorizations. |
   | [`example3_watermarked.m`](https://github.com/jdomingo2003/abtessarine-toolbox/blob/main/examples/example3_watermarked.m) | **Digital Image Watermarking:** Embeds invisible, energy-preserving watermarks using the hypercomplex QR decomposition. |
 
@@ -341,7 +354,7 @@ disp(K_8D);
 
 To see the toolbox in action, check out the `examples/` directory. We provide three high-performance signal processing applications that demonstrate its computational speed, mathematical robustness, and scalability:
 
-1. **Color Image In-painting:** Recovers missing pixels in severely damaged images using a Hypercomplex Singular Value Thresholding (SVT) algorithm.
+1. **Color Image In-painting:** Recovers missing pixels in severely damaged images using an iterative low-rank approximation (hard-impute) algorithm based on truncated hypercomplex SVDs.
 2. **Global Image Denoising:** Removes Additive White Gaussian Noise (AWGN) from high-resolution images using exact, dense SVD factorizations.
 3. **Digital Image Watermarking:** Embeds invisible, energy-preserving watermarks using the hypercomplex QR decomposition.
 
@@ -354,6 +367,8 @@ We deliberately avoid low-resolution "toy" examples. To truly test memory limits
 | **Modern Architecture** | 3911 × 5867 | Unsplash (Opwvoz9zwYk) | [View Source](https://unsplash.com/es/fotos/un-edificio-muy-alto-con-muchas-ventanas-Opwvoz9zwYk) |
 | **San Francisco** | 7952 × 5304 | Unsplash (o8Utw2ETExA) | [View Source](https://unsplash.com/es/fotos/puente-golden-state-san-francisco-o8Utw2ETExA) |
 | **Carina Nebula** | 14575 × 8441 | NASA/ESA/CSA/STScI (Public Domain) | [View Source](https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/) |
+
+> ⚠️ **Note on the Carina Nebula image:** Owing to its size, which exceeds the file size limit of GitHub, the *Carina Nebula* image is **not included** in this repository. To run the denoising example (`example2_denoising.m`), download the full-resolution image from the source link above, save it as **`Carina_Nebula.tif`** (or `Carina_Nebula.png`) and place it in the `examples/` folder. The remaining images are included in `examples/`.
 
 > 💡 **Why this matters (The Carina Nebula Test):** > Processing the *Carina Nebula* (~123 megapixels) with traditional **quaternion** algorithms requires generating a massive $29150 \times 16882$ complex matrix. This consumes **~7.33 GB of RAM** just to store the inputs, frequently crashing standard workstations with Out-Of-Memory (OOM) errors. 
 > 
