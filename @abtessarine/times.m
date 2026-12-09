@@ -14,7 +14,7 @@ function Z = times(X, Y)
 %   - Hybrid multiplication (numeric .* abtessarine).
 %   - FLOP-optimized expansion of the Cayley table.
 
-%   See also MTIMES, POWER, KRON.
+%   See also mtimes, plus, minus, power, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

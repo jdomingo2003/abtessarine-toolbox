@@ -13,7 +13,7 @@ function varargout = subsref(obj, S)
 %   direct property access via dot notation is delegated to MATLAB's 
 %   native C++ built-in engine.
 
-%   See also SUBSASGN, DISP.
+%   See also subsasgn, disp, abtessarine.
 
     switch S(1).type
         case '()'

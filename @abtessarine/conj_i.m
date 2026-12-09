@@ -8,7 +8,7 @@ function obj_out = conj_i(obj)
 %   Analytically, this mapping preserves the real and 'i' components 
 %   while strictly inverting the signs of the 'j' and 'k' components.
 
-%   See also CONJ_J, CONJ_K, CTRANSPOSE, HERMITIAN.
+%   See also conj_j, conj_k, ctranspose, hermitian, abtessarine.
 
     % --- DIRECT MEMORY ALLOCATION ---
     % Topological involution independent of algebraic rules (alpha, beta).

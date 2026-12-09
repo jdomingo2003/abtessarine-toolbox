@@ -8,7 +8,7 @@ function XE = associated(X)
 %   Note: This function returns a new abtessarine object constructed from 
 %   the idempotent projections defined within the theoretical framework.
 
-%   See also ABTESSARINE, SETABTESSARINE.
+%   See also eig, setabtessarine, getabtessarine, abtessarine.
 
     % --- 1. INPUT VALIDATION ---
     if nargin < 1

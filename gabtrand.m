@@ -14,6 +14,8 @@ function Z = gabtrand(varargin)
 %     complete orthogonality in the stochastic space, scaling in pure O(8N) memory 
 %     while ensuring optimal cache-line utilization during instantiation.
 
+%   See also gabtrandn, gabtzeros, gabteye, gabtessarine. 
+
     % Construct the 8D stochastic manifold via independent PRNG calls
     % Delegating directly to the multithreaded C-engine routines.
     Z = gabtessarine(rand(varargin{:}), rand(varargin{:}), ...

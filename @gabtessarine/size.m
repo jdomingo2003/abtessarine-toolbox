@@ -1,9 +1,9 @@
 function [varargout] = size(obj, varargin)
 % SIZE Overloads the size function for gabtessarine objects.
 %
-%   S = SIZE(X) returns the true structural dimensions of the array.
-%   [M, N, ...] = SIZE(X) returns the dimensions in separate variables.
-%   M = SIZE(X, DIM) returns the length of the dimension specified.
+%   S = size(X) returns the true structural dimensions of the array.
+%   [M, N, ...] = size(X) returns the dimensions in separate variables.
+%   M = size(X, DIM) returns the length of the dimension specified.
 %
 %   IMPLEMENTATION STRATEGY & HPC OPTIMIZATIONS:
 %   - Dimensional Anchoring: Since all 8 hypercomplex matrices (A1 to D2) 
@@ -16,7 +16,7 @@ function [varargout] = size(obj, varargin)
 %     bypasses the allocation of intermediate cell arrays or custom 
 %     validation logic.
 
-%   See also HORZCAT, VERTCAT.
+%   See also horzcat, vertcat, gabtessarine.
 
     % Delegate directly to the underlying A1 array
     [varargout{1:nargout}] = size(obj.A1, varargin{:});

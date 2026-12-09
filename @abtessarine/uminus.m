@@ -14,7 +14,7 @@ function Z = uminus(X)
 %     Multiple Data) hardware pipelines. This guarantees perfectly 
 %     vectorized, O(N) execution with zero architectural overhead.
 %
-%   See also: UPLUS, MINUS.
+%   See also uplus, minus, abtessarine.
 
     % Delegate sign inversion directly to the native SIMD-optimized engine
     Z = abtessarine(-X.A, -X.B, -X.C, -X.D);

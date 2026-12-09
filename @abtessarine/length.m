@@ -12,7 +12,7 @@ function L = length(X)
 %     of the underlying real tensor (component A), guaranteeing 
 %     instantaneous execution with zero overhead.
 %
-%   See also: SIZE, NDIMS.
+%   See also size, ndims, abtessarine.
 
     % Delegate the metadata query directly to the primary spatial plane
     L = length(X.A);

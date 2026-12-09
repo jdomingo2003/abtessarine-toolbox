@@ -18,6 +18,8 @@ function Z = gabtrandn(varargin)
 %     O(8N) memory while ensuring optimal cache-line utilization during massive 
 %     tensor instantiation.
 
+%   See also gabtrand, gabtzeros, gabteye, gabtessarine.
+
     % Construct the 8D stochastic manifold via independent Gaussian PRNG calls
     Z = gabtessarine(randn(varargin{:}), randn(varargin{:}), ...
                      randn(varargin{:}), randn(varargin{:}), ...

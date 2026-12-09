@@ -9,7 +9,7 @@ function Z_out = ctranspose(X)
 %   Optimized with O(1) geometric memory reordering (.') and direct 
 %   constructor injection to minimize RAM allocation overhead.
 
-%   See also TRANSPOSE, HERMITIAN.
+%   See also transpose, hermitian, conj_i, conj_j, conj_k, abtessarine.
 
     % --- 1. INPUT VALIDATION ---
     if nargin < 1

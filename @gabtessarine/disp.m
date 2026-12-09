@@ -6,7 +6,7 @@ function disp(obj)
 %     the Greek symbol 'ε' and optimized sign handling (no "+ -").
 %   - For matrices: Displays paired real/ε components horizontally.
 
-%   See also SUBSREF, SUBSASGN.
+%   See also gabtessarine, subsref, subsasgn.
 
     % --- 1. HANDLING OF OBJECT ARRAYS ---
     if ~isscalar(obj)

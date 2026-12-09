@@ -17,6 +17,8 @@ function Z = gabteye(varargin)
 %     memory block, minimizing L1/L2 cache misses and reducing the initialization 
 %     RAM footprint by 87.5%.
 
+%   See also gabtzeros, gabtrand, abtrandn, gabtessarine.
+
     % Generate the primary diagonal matrix (Real component A1)
     A1 = eye(varargin{:});
     

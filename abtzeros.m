@@ -17,6 +17,8 @@ function Z = abtzeros(varargin)
 %     manifold achieves a 75% reduction in initial memory footprint, scaling 
 %     in O(N) spatial complexity relative to a standard real matrix.
 
+%   See also abtones, abteye, abtrand, abtrandn, abtessarine.
+
     % Generate the native real zeros array directly in the C-engine
     z = zeros(varargin{:});
     

@@ -1,7 +1,7 @@
 function Z = horzcat(varargin)
 % HORZCAT Horizontal concatenation for abtessarine arrays.
 %
-%   Z = HORZCAT(A, B, ...) performs horizontal concatenation of the
+%   Z = horzcat(A, B, ...) performs horizontal concatenation of the
 %   arrays A, B, etc. This operation is invoked by the syntax [A, B].
 %
 %   IMPLEMENTATION STRATEGY & HPC OPTIMIZATIONS:
@@ -13,7 +13,7 @@ function Z = horzcat(varargin)
 %     real matrices and hypercomplex objects maintain algebraic closure 
 %     during concatenation via the core engine.
 
-%   See also VERTCAT, CAT.
+%   See also vertcat, cat, abtessarine.
 % 
 %     % Delegate directly to the overloaded 'cat' method for dimension 2
     Z = cat(2, varargin{:});

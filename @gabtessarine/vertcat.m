@@ -15,7 +15,7 @@ function res = vertcat(varargin)
 %     missing orthogonal spaces are explicitly padded with dense zero-matrices 
 %     to ensure boundary alignment prior to vertical stacking.
 
-%   See also HORZCAT.
+%   See also horzcat, gabtessarine.
 
     % 1. Memory allocation for pointers (O(N) space where N = nargin)
     A1s = cell(nargin, 1); A2s = cell(nargin, 1);

@@ -13,7 +13,7 @@ function Z_out = transpose(X)
 %   geometric reordering of the array elements, maintaining O(1) memory 
 %   efficiency for large-scale matrices.
 
-%   See also CTRANSPOSE, PERMUTE, HERMITIAN.
+%   See also ctranspose, permute, hermitian, reshape, abtessarine.
 
     % Direct instantiation using native transpose on all components.
     % The use of .' on sub-blocks ensures that even if components 

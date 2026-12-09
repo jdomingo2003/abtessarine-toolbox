@@ -1,7 +1,7 @@
 function Z = kron(X, Y)
 % KRON Kronecker tensor product for gabtessarine matrices.
 %
-%   Z = KRON(X, Y) computes the block Kronecker expansion of two 
+%   Z = kron(X, Y) computes the block Kronecker expansion of two 
 %   8D hypercomplex arrays. It strictly preserves the topological 
 %   parameters and the complexified dual rules (epsilon^2 = -1).
 %
@@ -12,7 +12,7 @@ function Z = kron(X, Y)
 %   - FLOP-Optimized Core: Algebraically unrolls the 64 sub-block tensor 
 %     products to maximize throughput and bypass object-creation overhead.
 
-%   See also TIMES, MTIMES.
+%   See also mtimes, gabtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

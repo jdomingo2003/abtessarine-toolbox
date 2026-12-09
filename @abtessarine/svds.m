@@ -1,8 +1,8 @@
 function [U, S, V] = svds(X, s)
 % SVDS Find a few singular values and vectors for abtessarine objects.
 %
-%   S = SVDS(X) returns a vector containing the 6 largest singular values.
-%   [U, S, V] = SVDS(X, K) computes the K largest singular values and 
+%   S = svds(X) returns a vector containing the 6 largest singular values.
+%   [U, S, V] = svds(X, K) computes the K largest singular values and 
 %   their corresponding left and right singular vectors.
 %
 %   OPTIMIZED HYBRID SOLVER:
@@ -17,7 +17,7 @@ function [U, S, V] = svds(X, s)
 %   hyperbolic), solved in parallel via native MATLAB engines, and 
 %   reconstructed through an inverse isomorphic mapping.
 
-%   See also SVD, EIGS.
+%   See also svd, eigs, abtessarine.
 
     % --- 1. SENSOR & INPUT PARSING ---
     [m, n] = size(X.A);

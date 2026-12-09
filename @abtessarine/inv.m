@@ -17,7 +17,7 @@ function Z_inv = inv(X)
 %   - Cache Efficiency: Direct component extraction and minimal temporal 
 %     allocations to optimize L1/L2 cache performance.
 
-%   See also PINV, MLDIVIDE, MRDIVIDE, DET.
+%   See also pinv, mldivide, mrdivide, lu, det, abtessarine.
 
     % --- 1. GLOBAL PARAMETER RETRIEVAL ---
     [alpha, beta] = getabtessarine(); 

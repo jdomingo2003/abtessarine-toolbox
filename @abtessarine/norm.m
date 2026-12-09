@@ -20,7 +20,7 @@ function n_val = norm(X, type)
 %     - 1     : Maximum absolute column sum.
 %     - inf   : Maximum absolute row sum.
 
-%   See also DET, SVD, EIG.
+%   See also svd, abtessarine.
 
 % Default to topological norm if no type is specified
     if nargin < 2

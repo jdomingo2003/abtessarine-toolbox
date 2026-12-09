@@ -10,7 +10,7 @@ function D = diag(V)
 %   This operation is purely structural and operates independently of the 
 %   algebraic environment's global parameters (alpha, beta).
 
-%   See also TRACE, SVD.
+%   See also trace, svd, abtessarine.
 
     % --- 1. MULTIDIMENSIONAL OBJECT ARRAY HANDLING ---
     % If the user initialized an array of individual abtessarine objects instead 

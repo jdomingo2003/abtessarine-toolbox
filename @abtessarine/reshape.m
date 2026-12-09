@@ -14,7 +14,7 @@ function Z = reshape(X, varargin)
 %     dimensional reshaping directly to MATLAB's native C/C++ memory 
 %     reallocation engine (varargin unpacking).
 %
-%   See also: SQUEEZE, PERMUTE, REPMAT, SIZE.
+%   See also squeeze, permute, repmat, size, abtessarine.
 
     % --- 1. DELEGATION TO NATIVE ENGINE ---
     % Directly applies the spatial reshaping mapping to all four 

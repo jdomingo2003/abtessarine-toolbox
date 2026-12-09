@@ -12,7 +12,7 @@ function Y = uplus(X)
 %     prevents deep copying of the internal spatial planes, ensuring O(1) time 
 %     complexity and absolutely zero memory overhead.
 %
-%   See also: UMINUS, PLUS.
+%   See also uminus, plus, abtessarine.
 
     % Direct identity mapping leveraging MATLAB's internal memory pointers
     Y = X;

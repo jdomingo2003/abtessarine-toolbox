@@ -15,7 +15,7 @@ function Y = diff(X, varargin)
 %     intermediate memory allocations, bypassing OOP overhead and 
 %     maximizing JIT acceleration.
 %
-%   See also: SUM, PROD.
+%   See also sum, prod, abtessarine.
 
     % Direct injection for maximum HPC throughput
     Y = abtessarine(...

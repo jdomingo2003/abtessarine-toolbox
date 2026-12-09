@@ -12,7 +12,7 @@ function res = horzcat(varargin)
 %   Final assembly is executed via MATLAB's native 'cat' engine along 
 %   dimension 2 to ensure O(N) linear time complexity.
 
-%   See also VERTCAT.
+%   See also vertcat, gabtessarine.
 
     % Pre-allocate cell arrays for all 8 hypercomplex components
     A1s = cell(1, nargin); A2s = cell(1, nargin);

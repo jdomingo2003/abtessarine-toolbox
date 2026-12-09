@@ -27,7 +27,7 @@ function d = det(X)
 %   OUTPUT:
 %   d - A 1x1 abtessarine object (scalar) representing the determinant.
 %
-%   See also: LU, MLDIVIDE, INV.
+%   See also lu, inv, mldivide, mrdivide, abtessarine.
 
     % --- 1. SQUARE DIMENSIONALITY VALIDATION (O(1)) ---
     [m, n] = size(X.A);

@@ -1,7 +1,7 @@
 function Z = permute(X, order)
 % PERMUTE Rearrange dimensions of an abtessarine array.
 %
-%   Z = PERMUTE(X, ORDER) rearranges the dimensions of the abtessarine 
+%   Z = permute(X, ORDER) rearranges the dimensions of the abtessarine 
 %   array X so that they are in the order specified by the vector ORDER.
 %   The resulting array has size Z_size = size(X)(ORDER).
 %
@@ -11,7 +11,7 @@ function Z = permute(X, order)
 %     MATLAB's native C/C++ memory management engine across all four 
 %     hypercomplex planes simultaneously.
 %
-%   See also: CTRANSPOSE, TRANSPOSE, RESHAPE, SQUEEZE.
+%   See also ctranspose, transpose, reshape, squeeze, abtessarine.
 
     % Ensure order vector is provided and numeric
     if nargin < 2 || ~isnumeric(order)

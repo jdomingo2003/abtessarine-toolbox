@@ -1,7 +1,7 @@
 function Z_inv = inv(X)
 % INV Computes the inverse matrix of a gabtessarine object (8D).
 %
-%   Z_inv = INV(X) applies a double-layered isomorphic bifurcation algorithm.
+%   Z_inv = inv(X) applies a double-layered isomorphic bifurcation algorithm.
 %   The 8D inversion is mathematically decoupled into four independent 
 %   standard complex matrix inversions. This approach leverages native 
 %   LAPACK-optimized routines and ensures numerical stability.
@@ -12,7 +12,7 @@ function Z_inv = inv(X)
 %   3. Invert in the complex domain and apply an inverse mapping to 
 %      reconstruct the 8D result.
 
-%   See also MTIMES, SQRTM.
+%   See also mtimes, sqrtm, gabtessarine.
 
 %     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

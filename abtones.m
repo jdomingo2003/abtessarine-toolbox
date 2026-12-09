@@ -1,12 +1,12 @@
 function Z = abtones(varargin)
 % ABTONES Create an abtessarine array of all ones.
 %
-%   Z = ABTONES(N) returns an N-by-N abtessarine matrix with ones in 
+%   Z = abtones(N) returns an N-by-N abtessarine matrix with ones in 
 %   the real component (A) and zeros in the hypercomplex components 
 %   (B, C, D), representing the multiplicative identity.
-%   Z = ABTONES(SZ1, SZ2, ...) returns an array of ones with the 
+%   Z = abtones(SZ1, SZ2, ...) returns an array of ones with the 
 %   specified dimensions.
-%   Z = ABTONES(..., 'like', Y) returns an array of ones of the same 
+%   Z = abtones(..., 'like', Y) returns an array of ones of the same 
 %   underlying data type and complexity as the numeric array Y.
 %
 %   ALGORITHMIC OPTIMIZATIONS FOR HPC:
@@ -17,7 +17,7 @@ function Z = abtones(varargin)
 %     are preserved strictly across the entire hypercomplex manifold without 
 %     implicit memory transfers.
 %
-%   See also: ABTESSARINE, ONES, ZEROS.
+%   See also abtzeros, abteye, abtrand, abtrandn, abtessarine.
 
     % Generate the real component (A) filled with ones using native varargin expansion
     A = ones(varargin{:});

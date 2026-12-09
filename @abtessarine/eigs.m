@@ -24,7 +24,7 @@ function [V, D] = eigs(X, s)
 %   only for matrices exhibiting 1-Hermitian or 2-Hermitian symmetry. The 
 %   algorithm performs a lightweight pre-evaluation to enforce this condition.
 
-%   See also EIG, SVDS.
+%   See also eig, svds, abtessarine.
 
     % --- 1. SENSOR & INPUT PARSING ---
     [m, n] = size(X.A);

@@ -10,7 +10,7 @@ function Z = plus(X, Y)
 %   structure, while addition between abtessarine objects is performed 
 %   component-wise across the basis {1, i, j, k}.
 
-%   See also MINUS, UPLUS, SUM.
+%   See also minus, uplus, sum, times, abtessarine.
 
     % --- 1. OPERATION: NUMERIC (Scalar/Array) + abtessarine ---
     if isnumeric(X) && isa(Y, 'abtessarine')

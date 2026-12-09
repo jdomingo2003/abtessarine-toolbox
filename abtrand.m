@@ -13,6 +13,8 @@ function Z = abtrand(varargin)
 %     generating dense random spatial blocks directly in continuous memory, 
 %     ensuring optimal cache-line utilization.
 
+%   See also abtrandn, abtzeros, abtones, abteye, abtessarine. 
+
     % Generate independent pseudo-random arrays for each orthogonal dimension
     A = rand(varargin{:});
     B = rand(varargin{:});

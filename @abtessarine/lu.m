@@ -25,7 +25,7 @@ function [L_out, U_out, P_out] = lu(X)
 %   the permutation matrix 'P' may contain hypercomplex components if the 
 %   pivoting paths differ across the idempotent branches.
 
-%   See also CHOL, QR, SVD, INV.
+%   See also chol, qr, inv, det, mldivide, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

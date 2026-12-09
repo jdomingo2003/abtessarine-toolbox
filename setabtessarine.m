@@ -1,7 +1,7 @@
 function setabtessarine(alpha, beta)
 % SETABTESSARINE Configures the global parameters of the abtessarine algebra.
 %
-%   SETABTESSARINE(ALPHA, BETA) sets the values of the structural constants 
+%   setabtessarine(ALPHA, BETA) sets the values of the structural constants 
 %   of the algebra for all subsequent operations with abtessarine objects.
 %
 %   Algebra rules: 
@@ -14,7 +14,7 @@ function setabtessarine(alpha, beta)
 %   Example:
 %       setabtessarine(-1, 1) % Configures a classic abtessarine environment
 %
-%   See also: ABTESSARINE.
+%   See also getabtessarine, abtessarine.
 
     % 1. ARGUMENT COUNT VALIDATION
     % Ensures the user inputs exactly 2 arguments.

@@ -1,7 +1,7 @@
 function t = trace(V)
 % TRACE Sum of diagonal elements for abtessarine objects.
 %
-%   T = TRACE(X) returns the sum of the diagonal elements of the 
+%   T = trace(X) returns the sum of the diagonal elements of the 
 %   abtessarine matrix X as an abtessarine scalar.
 %
 %   MATHEMATICAL PRINCIPLE:
@@ -12,7 +12,7 @@ function t = trace(V)
 %   This implementation leverages the native MATLAB trace function for each 
 %   component to ensure maximum numerical precision and speed.
 
-%   See also DET, DIAG, EIG.
+%   See also diag, eig, sum, abtessarine.
 
     % --- 1. LINEAR COMPONENT EXTRACTION ---
     % Apply native trace to each structural array.

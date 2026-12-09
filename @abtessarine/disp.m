@@ -8,7 +8,7 @@ function disp(obj)
 %   Designed to minimize operational overhead while providing a clear 
 %   command-line interface.
 
-%   See also SUBSREF, SUBSASGN.
+%   See also abtessarine, subsref, subsasgn.
 
     % --- 1. MULTIDIMENSIONAL ARRAY HANDLING ---
     % When rendering an array of abtessarine objects, display the dimensional 

@@ -11,7 +11,7 @@ function Z = uminus(X)
 %   - Direct Injection: Reconstructs the inverted 8D manifold purely in L1/L2 
 %     cache without intermediate variable allocation.
 
-%   See also MINUS, PLUS.
+%   See also minus, plus, gabtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT & STRICT GUARDRAIL ---
     % We only extract alpha, as the environment's existence implies beta is set.

@@ -1,7 +1,7 @@
 function Z_out = sqrtm(X)
 % SQRTM Matrix square root for abtessarine objects.
 %
-%   Z = SQRTM(X) computes the principal matrix square root utilizing 
+%   Z = sqrtm(X) computes the principal matrix square root utilizing 
 %   an Idempotent Decomposition strategy.
 %
 %   ALGORITHMIC ARCHITECTURE:
@@ -17,7 +17,7 @@ function Z_out = sqrtm(X)
 %   1-Hermitian, it forces a theoretical 4D closure; otherwise, it 
 %   instantiates a gabtessarine object to preserve algebraic integrity.
 
-%   See also MPOWER, EIG, CHOL.
+%   See also mpower, eig, chol, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

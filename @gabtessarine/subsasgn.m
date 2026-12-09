@@ -15,7 +15,7 @@ function obj = subsasgn(obj, S, val)
 %     custom evaluation trees and hook directly into MATLAB's pre-compiled 
 %     C/C++ backend for maximum throughput.
 
-%   See also SUBSREF, DISP.
+%   See also subsref, disp, size, gabtessarine.
 
     switch S(1).type
         case '()'

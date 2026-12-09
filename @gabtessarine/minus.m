@@ -10,7 +10,7 @@ function Z = minus(X, Y)
 %   throughput, structural zeros from lower-dimensional objects are bypassed, 
 %   and negations are injected directly into the memory allocator.
 
-%   See also UMINUS, PLUS.
+%   See also plus, uminus, times, gabtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     alpha = getabtessarine();

@@ -1,9 +1,9 @@
 function Y = sum(X, varargin)
 % SUM Overloads the sum function for abtessarine objects.
 %
-%   Y = SUM(X) sums the elements of X along the first non-singleton dimension.
-%   Y = SUM(X, DIM) sums along the dimension DIM.
-%   Y = SUM(X, 'all') sums all elements into a single abtessarine scalar.
+%   Y = sum(X) sums the elements of X along the first non-singleton dimension.
+%   Y = sum(X, DIM) sums along the dimension DIM.
+%   Y = sum(X, 'all') sums all elements into a single abtessarine scalar.
 %
 %   COMPUTATIONAL STRATEGY:
 %   The abtessarine sum is a topologically independent operation, meaning 
@@ -13,7 +13,7 @@ function Y = sum(X, varargin)
 %   varargin, we ensure 100% compatibility with standard MATLAB syntax 
 %   without additional overhead.
 
-%   See also PROD, DIFF, PLUS.
+%   See also prod, diff, plus, abtessarine.
 
     % --- 1. HANDLING DEFAULT BEHAVIOR ---
     if isempty(varargin)

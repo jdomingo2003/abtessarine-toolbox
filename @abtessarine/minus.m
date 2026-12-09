@@ -12,7 +12,7 @@ function Z = minus(X, Y)
 %   the hypercomplex components (B, C, D) are either preserved or 
 %   inverted using native unary operators to ensure maximum RAM efficiency.
 
-%   See also PLUS, UMINUS, DIFF.
+%   See also plus, uminus, uplus, times, abtessarine.
 
     % --- 1. HYBRID SUBTRACTION: Numeric - abtessarine ---
     if isnumeric(X) && isa(Y, 'abtessarine')

@@ -16,7 +16,7 @@ function Z = mtimes(X, Y)
 %   MATLAB's native BLAS-optimized engine, ensuring maximum CPU 
 %   utilization and high-speed throughput for large dense matrices.
 
-%   See also TIMES, MPOWER, KRON, MRDIVIDE, MLDIVIDE.
+%   See also times, mpower, kron, mrdivide, mldivide, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

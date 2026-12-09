@@ -17,6 +17,8 @@ function Z = gabtzeros(varargin)
 %     the 8D hypercomplex null manifold to scale in purely O(N) spatial 
 %     complexity relative to a standard real matrix.
 
+%   See also gabteye, gabtrand, gabtrandn, gabtessarine.
+
     % Generate single null-space tensor directly in the C-engine
     z = zeros(varargin{:});
     

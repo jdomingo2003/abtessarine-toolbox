@@ -15,7 +15,7 @@ function Z_out = pinv(X, tol)
 %   in C/C++. The results are then recombined via inverse mapping, 
 %   minimizing memory overhead and bypassing large-scale matrix operations.
 
-%   See also INV, MLDIVIDE, MRDIVIDE, SVD.
+%   See also inv, svd, mldivide, abtessarine.
 
     % --- 1. INPUT ARGUMENT PARSING ---
     use_tol = (nargin > 1);

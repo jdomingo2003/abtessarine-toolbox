@@ -17,7 +17,7 @@ function Z = mldivide(X, Y)
 %   pivoting), ensuring O(N^3) complexity and high numerical precision.
 %   The result is then reconstructed via the inverse isomorphic mapping.
 
-%   See also MRDIVIDE, INV, PINV, MTIMES.
+%   See also mrdivide, inv, pinv, lu, qr, chol, abtessarine.
 
     % --- 1. HYBRID DIVISION: Numeric \ abtessarine ---
     if isnumeric(X) && isa(Y, 'abtessarine')

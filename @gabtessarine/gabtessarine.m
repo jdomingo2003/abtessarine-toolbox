@@ -1,7 +1,7 @@
 classdef (InferiorClasses = {?abtessarine, ?double}) gabtessarine
 % GABTESSARINE Object representing a generalized 8D alpha-beta tessarine.
 %
-%   X = GABTESSARINE(A1, A2, B1, B2, C1, C2, D1, D2) instantiates an 8-dimensional 
+%   X = gabtessarine(A1, A2, B1, B2, C1, C2, D1, D2) instantiates an 8-dimensional 
 %   hypercomplex matrix. This class serves as the complexified extension 
 %   of the standard 4D abtessarine space.
 %
@@ -16,8 +16,6 @@ classdef (InferiorClasses = {?abtessarine, ?double}) gabtessarine
 %   where Alpha > 0. In elliptic cases (Alpha <= 0), the 4D abtessarine 
 %   retains algebraic closure.
 %
-%   See also: ABTESSARINE, SETABTESSARINE.
-
     properties
         A1 % Real component of basis 1
         A2 % Epsilon component of basis 1

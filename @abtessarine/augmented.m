@@ -15,7 +15,7 @@ function Xa = augmented(X)
 %   This structural augmentation is essential in augmented statistics for 
 %   the precise computation of the full hypercomplex covariance matrix.
 
-%   See also ABTESSARINE, CONJ_I, CONJ_J, CONJ_K.
+%   See also conj_i, conj_j, conj_k, abtessarine.
 
     % --- DIRECT MEMORY ALLOCATION ---
     % Vertical concatenation bypasses intermediate function calls to optimize 

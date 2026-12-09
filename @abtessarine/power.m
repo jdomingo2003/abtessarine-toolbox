@@ -12,7 +12,7 @@ function Z_out = power(X, p)
 %      into four concurrent 1D arrays processed natively by MATLAB's 
 %      VMath/SIMD engine (.^).
 %
-%   See also: MPOWER, TIMES, ABTONES, SQRTM.
+%   See also mpower, times, sqrtm, abtessarine.
 
     % --- 0. DIMENSIONAL GUARDRAILS ---
     if ~isa(X, 'abtessarine') || ~isnumeric(p)

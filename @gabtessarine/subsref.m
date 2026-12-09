@@ -14,7 +14,7 @@ function varargout = subsref(obj, S)
 %     'builtin' engine. This guarantees O(1) latency for property queries, 
 %     maintaining identical performance to standard MATLAB structs.
 
-%   See also SUBSASGN, DISP.
+%   See also subsasgn, disp, size, gabtessarine.
 
     switch S(1).type
         case '()'

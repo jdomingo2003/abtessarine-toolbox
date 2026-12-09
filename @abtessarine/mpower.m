@@ -16,7 +16,7 @@ function Z_out = mpower(X, p)
 %      fractional powers directly to MATLAB's highly optimized, LAPACK-
 %      backed Schur decomposition engine (^).
 %
-%   See also: POWER, MTIMES, SQRTM, INV.
+%   See also power, mtimes, sqrtm, inv, abtessarine.
 
     % --- 0. GUARDRAILS & DIMENSIONAL CHECKS ---
     if ~isa(X, 'abtessarine') || ~isscalar(p) || ~isnumeric(p)

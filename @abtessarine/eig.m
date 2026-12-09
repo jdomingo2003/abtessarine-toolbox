@@ -29,7 +29,7 @@ function [V, D] = eig(X)
 %   descending order based on their absolute magnitude. The corresponding 
 %   eigenvectors are permuted accordingly prior to the inverse isomorphic mapping.
 
-%   See also EIGS, SVD, PINV, NORM.
+%   See also eigs, svd, associated, abtessarine.
 
     % --- 1. SQUARE DIMENSIONALITY VALIDATION ---
     [m, n] = size(X.A);

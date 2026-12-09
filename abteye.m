@@ -13,6 +13,8 @@ function Z = abteye(varargin)
 %     memory allocation. It simply maps three internal pointers to the same 
 %     memory block, reducing initialization RAM footprint by 66%.
 
+%   See also abtones, abtzeros, diag, abtrand, abtrandn, abtessarine.
+
     % Generate the primary diagonal matrix (Real component A)
     A = eye(varargin{:});
     

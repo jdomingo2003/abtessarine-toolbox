@@ -14,7 +14,7 @@ function [Q, R] = qr(X, varargin)
 %   reconstruction errors. The final decomposition is synthesized via 
 %   algebraic recombination based on the specific geometry (Elliptic/Hyperbolic).
 
-%   See also LU, CHOL, SVD.
+%   See also lu, chol, svd, mldivide, abtessarine.
 
     % --- 1. HPC ENVIRONMENT SENSING ---
     % Retrieve structural constants using the centralized environment getter

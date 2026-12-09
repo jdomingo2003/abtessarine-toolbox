@@ -11,7 +11,7 @@ function Z = plus(X, Y)
 %   mathematically bypassed. The addition is applied exclusively to the active 
 %   isomorphic components, while orthogonal dimensions are directly reallocated.
 
-%   See also MINUS, UMINUS.
+%   See also minus, uminus, times, gabtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     alpha = getabtessarine();

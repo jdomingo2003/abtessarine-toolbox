@@ -16,7 +16,7 @@ function L = chol(X, varargin)
 %      for alpha > 0, or 2-Hermitian for alpha < 0).
 %   3) Positive definiteness validation across continuous isomorphic branches.
 
-%   See also LU, QR, SVD, EIG. 
+%   See also lu, qr, svd, abtessarine.
 
     % --- 1. GLOBAL PARAMETER RETRIEVAL ---
     % Retrieve operational parameters using the standard getabtessarine interface.

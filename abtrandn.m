@@ -19,6 +19,8 @@ function Z = abtrandn(varargin)
 %     generating dense random spatial blocks natively in continuous memory, 
 %     scaling in pure O(4N) spatial complexity.
 
+%   See also abtrand, abtzeros, abtones, abteye, abtessarine.
+
     % Generate independent normally distributed arrays for each orthogonal dimension
     A = randn(varargin{:});
     B = randn(varargin{:});

@@ -1,7 +1,7 @@
 function n = ndims(X)
 % NDIMS Number of dimensions of an abtessarine array.
 %
-%   n = NDIMS(X) returns the number of dimensions in the abtessarine 
+%   n = ndims(X) returns the number of dimensions in the abtessarine 
 %   array X. The number of dimensions is always greater than or equal 
 %   to 2 (e.g., a scalar or vector still has 2 dimensions).
 %
@@ -10,7 +10,7 @@ function n = ndims(X)
 %     querying the precomputed metadata of the primary spatial plane (A).
 %     Ensures zero-overhead tensor rank evaluation.
 %
-%   See also: SIZE, LENGTH.
+%   See also size, length, abtessarine.
 
     % Delegate the dimension count directly to the primary spatial plane
     n = ndims(X.A);

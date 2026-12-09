@@ -1,7 +1,7 @@
 function P = prod(V)
 % PROD Product of array elements for abtessarine objects.
 %
-%   P = PROD(V) computes the product of the elements of V along the first 
+%   P = prod(V) computes the product of the elements of V along the first 
 %   non-singleton dimension. For vectors, it returns the total product. 
 %   For matrices, it returns a row vector containing the product of each column.
 %
@@ -15,7 +15,7 @@ function P = prod(V)
 %   specified dimension, performing cumulative Hadamard-like products 
 %   within the algebraic space defined by the structural constants.
 
-%   See also SUM, DIFF, TIMES, MTIMES.
+%   See also sum, diff, times, abtessarine.
 
     % --- 1. DIMENSIONAL ANALYSIS ---
     % Identifies the first non-singleton dimension to mimic native behavior

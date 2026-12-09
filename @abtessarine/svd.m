@@ -1,13 +1,13 @@
 function varargout = svd(X, varargin)
 % SVD Singular value decomposition for abtessarine objects.
 %
-%   S = SVD(X) returns a vector containing the singular values in the 
+%   S = svd(X) returns a vector containing the singular values in the 
 %   abtessarine domain.
 %
-%   [U, S, V] = SVD(X) produces a diagonal matrix S and unitary/orthogonal 
+%   [U, S, V] = svd(X) produces a diagonal matrix S and unitary/orthogonal 
 %   matrices U and V such that X = U*S*V' (elliptic) or X = U*S*V.' (hyperbolic).
 %
-%   [U, S, V] = SVD(X, 'econ') performs the economy-size decomposition, 
+%   [U, S, V] = svd(X, 'econ') performs the economy-size decomposition, 
 %   providing massive memory savings for non-square matrices.
 %
 %   ALGORITHMIC METHODOLOGY (Isomorphic Projection):
@@ -18,7 +18,7 @@ function varargout = svd(X, varargin)
 %   This ensures numerical stability and leverages MATLAB's internal 
 %   LAPACK-optimized routines.
 
-%   See also SVDS, EIG, PINV, NORM.
+%   See also svds, eig, pinv, norm, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

@@ -11,7 +11,7 @@ function obj = subsasgn(obj, S, val)
 %     are automatically padded with zeros to maintain the domain consistency.
 %   - Dot notation (X.A = ...): Delegated to native MATLAB built-ins.
 
-%   See also SUBSREF, DISP.
+%   See also subsref, reshape, size, disp, abtessarine.
 
     switch S(1).type
         case '()'

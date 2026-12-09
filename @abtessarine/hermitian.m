@@ -14,7 +14,7 @@ function Z_out = hermitian(X, alpha, beta)
 %   Optimized via O(1) geometric memory reordering (.') and direct 
 %   constructor allocation to minimize computational overhead and memory footprint.
 
-%   See also CTRANSPOSE, TRANSPOSE.
+%   See also ctranspose, transpose, abtessarine.
 
 
     % --- 1. INPUT VALIDATION ---

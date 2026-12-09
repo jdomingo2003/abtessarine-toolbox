@@ -18,7 +18,7 @@ function Z = kron(X, Y)
 %   repetitive property lookups and maximizing cache locality for 
 %   large-scale tensor expansions.
 
-%   See also TIMES, MTIMES, REPMAT.
+%   See also mtimes, repmat, abtessarine.
 
     % --- 1. GLOBAL ALGEBRAIC ENVIRONMENT ---
     [alpha, beta] = getabtessarine();

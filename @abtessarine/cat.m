@@ -1,9 +1,9 @@
 function Z = cat(dim, varargin)
 % CAT Concatenate abtessarine arrays along a specified dimension.
 %
-%   Z = CAT(DIM, A, B) concatenates the abtessarine arrays A and B 
+%   Z = cat(DIM, A, B) concatenates the abtessarine arrays A and B 
 %   along the dimension specified by DIM.
-%   Z = CAT(DIM, A1, A2, A3, ...) concatenates all input arrays.
+%   Z = cat(DIM, A1, A2, A3, ...) concatenates all input arrays.
 %
 %   IMPLEMENTATION STRATEGY & HPC OPTIMIZATIONS:
 %   - Native Multilinear Delegation: The algorithm unpacks hypercomplex planes 
@@ -14,7 +14,7 @@ function Z = cat(dim, varargin)
 %     objects are coerced into the manifold natively, mapping imaginary planes 
 %     to a single CoW zero-block to conserve L1/L2 cache.
 
-%  See also HORZCAT, VERTCAT, REPMAT.
+%  See also horzcat, vertcat, repmat, abtessarine.
 
     % Ensure the dimension argument is valid to prevent built-in errors
     if isempty(dim) || ~isnumeric(dim) || ~isscalar(dim)

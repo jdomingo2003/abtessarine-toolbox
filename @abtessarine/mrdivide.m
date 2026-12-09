@@ -16,7 +16,7 @@ function Z = mrdivide(X, Y)
 %   routines for dense matrix factorization. The hypercomplex result is 
 %   then reconstructed via an inverse isomorphic transformation.
 
-%   See also MLDIVIDE, INV, PINV, MTIMES.
+%   See also mldivide, inv, pinv, abtessarine.
  
     % --- 1. HYBRID DIVISION: abtessarine / Numeric ---
     if isa(X, 'abtessarine') && isnumeric(Y)
