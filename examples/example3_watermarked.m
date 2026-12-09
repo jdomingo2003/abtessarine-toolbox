@@ -157,8 +157,9 @@ for k_idx = 1:length(base_gains)
             if q_idx == 1                % Double precision marked image
                 It = I_rec_tess;  Iq = I_rec_quat;
             else                         % 8-bit quantized marked image
-                It = im2double(im2uint8(I_rec_tess));
-                Iq = im2double(im2uint8(I_rec_quat));
+                % 8-bit quantization (values already clipped to [0,1])
+                It = round(I_rec_tess * 255) / 255;
+                Iq = round(I_rec_quat * 255) / 255;
             end
             E_t = Q_t' * abtessarine(Zr, It(:,:,1), It(:,:,2), It(:,:,3)) - R_t;
             W_ext_t = cat(3, E_t.B, E_t.C, E_t.D) / k_adaptive;

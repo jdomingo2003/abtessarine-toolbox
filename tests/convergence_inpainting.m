@@ -17,9 +17,9 @@
 %     - PSNR computed over the missing pixels only.
 %
 %   The algorithm, the image, the mask and the algebra parameters are the
-%   same as in example12_inpainting_Autumn_Forest.m. Only the tessarine
-%   implementation is run, since both implementations compute the same
-%   rank-k truncation at each iteration. The image is read from the MATLAB
+%   same as in example12_inpainting_Autumn_Forest.m. The study is carried
+%   out with the tessarine implementation; the quaternion implementation
+%   follows the same iterative scheme. The image is read from the MATLAB
 %   path or, if it is not found there, from the 'examples' folder of the
 %   toolbox.
 %
