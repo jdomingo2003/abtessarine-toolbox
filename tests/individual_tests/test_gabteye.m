@@ -7,7 +7,7 @@
 % its mathematical property as a multiplicative identity element.
 % =========================================================================
 
-clear; clc;
+%clear; clc;
 
 disp('===================================================================');
 disp('--- STARTING UNIT TEST: gabteye.m ---');
@@ -17,10 +17,11 @@ tol = 1e-12; % Strict floating-point tolerance
 
 % CRITICAL: Initialize a topology with alpha > 0 for the 8D generalized algebra
 setabtessarine(2, 7); 
+N = 5;       % Matrix size shared by all test blocks
 
 %% TEST 1: Square Matrix Generation
 disp('TEST 1: Square Matrix Generation (N x N)');
-N = 5;
+
 try
     I_sq = gabteye(N);
     
