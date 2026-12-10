@@ -7,7 +7,7 @@
 % as a multiplicative identity element in the hypercomplex space.
 % =========================================================================
 
-clear; clc;
+%clear; clc;
 
 disp('===================================================================');
 disp('--- STARTING UNIT TEST: abteye.m ---');
