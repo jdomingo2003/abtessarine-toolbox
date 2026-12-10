@@ -7,7 +7,7 @@
 % branches, and empirically checks for inter-branch statistical independence.
 % =========================================================================
 
-clear; clc;
+%clear; clc;
 
 disp('===================================================================');
 disp('--- STARTING UNIT TEST: gabtrand.m ---');
@@ -73,7 +73,8 @@ disp('-------------------------------------------------------------------');
 %% TEST 3: Statistical Independence Check
 disp('TEST 3: Inter-Branch Statistical Independence in 8D');
 try
-    % Using the previously generated large matrix
+    Z_large = gabtrand(500, 500);
+    
     % We compute the norm of the difference between the primary branch (A1) 
     % and all other imaginary branches to ensure no pointers were accidentally aliased.
     diffs = [norm(Z_large.A1(:) - Z_large.A2(:)), ...

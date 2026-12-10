@@ -7,7 +7,7 @@
 % as a multiplicative identity element in the hypercomplex space.
 % =========================================================================
 
-clear; clc;
+%clear; clc;
 
 disp('===================================================================');
 disp('--- STARTING UNIT TEST: abteye.m ---');
@@ -15,10 +15,11 @@ disp('===================================================================');
 
 tol = 1e-12; % Strict floating-point tolerance
 setabtessarine(-1, 1); % Standard tessarine topology
+N = 5;       % Matrix size shared by all test blocks
 
 %% TEST 1: Square Matrix Generation
 disp('TEST 1: Square Matrix Generation (N x N)');
-N = 5;
+
 try
     I_sq = abteye(N);
     
