@@ -61,7 +61,8 @@ disp('-------------------------------------------------------------------');
 %% TEST 3: Statistical Independence Check
 disp('TEST 3: Inter-Branch Statistical Independence');
 try    
-Z_large = abtrand(500, 500);
+    Z_large = abtrand(500, 500);
+    
     % If the branches were improperly aliased (e.g., A = B), their difference norm would be 0.
     diff_AB = norm(Z_large.A(:) - Z_large.B(:));
     diff_AC = norm(Z_large.A(:) - Z_large.C(:));
