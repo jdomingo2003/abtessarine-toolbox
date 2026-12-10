@@ -20,7 +20,9 @@
 %   clipped to [0,1], i.e., the real part of the hypercomplex marked image
 %   is discarded), both in double precision and after 8-bit quantization,
 %   and compared with the embedded watermark by means of the PSNR and the
-%   normalized correlation (NC).
+%   normalized correlation (NC). The fraction of the energy of the embedded
+%   term Q*W that is mapped to the real component, which is discarded when
+%   the colour image is stored, is also reported for both algebras.
 %
 % Output:
 %   Tables of runtimes and PSNR of the marked image, tables of watermark
@@ -94,6 +96,7 @@ for k_idx = 1:length(base_gains)
     time_tess_arr = zeros(size(resolutions));
     time_quat_arr = zeros(size(resolutions));
     WM = zeros(numel(resolutions), 8);   % Watermark recovery metrics
+    ER = zeros(numel(resolutions), 2);   % Energy fraction in the real component
     
     for r_idx = 1:length(resolutions)
         res = resolutions(r_idx);
@@ -170,6 +173,18 @@ for k_idx = 1:length(base_gains)
             WM(r_idx, (q_idx-1)*4 + (1:4)) = [p_t, p_q, nc_t, nc_q];
         end
         clear E_t E_q W_ext_t W_ext_q
+
+        % -----------------------------------------------------------------
+        % ENERGY OF THE EMBEDDED TERM IN THE REAL COMPONENT
+        % -----------------------------------------------------------------
+        % Fraction of the energy of Q*W that lies in the real component of
+        % the marked image (independent of the gain).
+        QW_t = Q_t * W_tess;
+        e_t  = [sum(QW_t.A(:).^2), sum(QW_t.B(:).^2), sum(QW_t.C(:).^2), sum(QW_t.D(:).^2)];
+        QW_q = Q_q * W_quat;
+        e_q  = [sum(s(QW_q).^2, 'all'), sum(x(QW_q).^2, 'all'), sum(y(QW_q).^2, 'all'), sum(z(QW_q).^2, 'all')];
+        ER(r_idx, :) = [e_t(1) / sum(e_t), e_q(1) / sum(e_q)];
+        clear QW_t QW_q
         
         time_tess_arr(r_idx) = time_tess;
         time_quat_arr(r_idx) = time_quat;
@@ -188,9 +203,16 @@ for k_idx = 1:length(base_gains)
         fprintf(' %4dx%-4d| %7.4f | %9.2f | %9.2f | %8.4f | %8.4f | %9.2f | %9.2f | %8.4f | %8.4f\n', ...
             resolutions(r_idx), resolutions(r_idx), current_base_k*(256/resolutions(r_idx)), WM(r_idx,:));
     end
+    fprintf('------------------------------------------------------------------------------------------\n');
+    fprintf(' ENERGY OF THE EMBEDDED TERM Q*W IN THE (DISCARDED) REAL COMPONENT\n');
+    fprintf(' Res (N)  | Tessarine (%%) | Quaternion (%%)\n');
+    for r_idx = 1:length(resolutions)
+        fprintf(' %4dx%-4d| %13.2f | %14.2f\n', resolutions(r_idx), resolutions(r_idx), 100 * ER(r_idx,:));
+    end
     fprintf('------------------------------------------------------------------------------------------\n\n');
     results(k_idx) = struct('base_gain', current_base_k, 'resolutions', resolutions, ...
-        'time_tess', time_tess_arr, 'time_quat', time_quat_arr, 'wm_recovery', WM); %#ok<SAGROW>
+        'time_tess', time_tess_arr, 'time_quat', time_quat_arr, 'wm_recovery', WM, ...
+        'energy_real', ER); %#ok<SAGROW>
     save('watermarking_results.mat', 'results');
     
     % -----------------------------------------------------------------
