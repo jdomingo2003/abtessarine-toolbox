@@ -11,9 +11,10 @@ function [V, D] = eigs(X, s)
 %   isomorphism. To maximize computational throughput and minimize memory 
 %   footprint, this function implements a dynamic algorithmic router:
 %
-%     - Sparse Regime (s <= 3% of N): Leverages ARPACK (Implicitly Restarted 
-%       Symmetric Lanczos method) for blazing-fast extraction of sparse 
-%       dominant modes, avoiding full matrix diagonalization.
+%     - Sparse Regime (s <= 3% of N): Leverages MATLAB's iterative eigs solver
+%       (Krylov-Schur since R2017b; ARPACK in earlier versions) for fast
+%       extraction of sparse dominant modes, avoiding full matrix
+%       diagonalization.
 %     - Dense Regime (s > 3% of N): Silently pivots to LAPACK (Dense spectral 
 %       solver). This avoids the massive orthogonalization overhead inherent 
 %       to Krylov subspace methods for large 's', computing the full spectrum 
@@ -81,7 +82,7 @@ function [V, D] = eigs(X, s)
     % Heuristic threshold: Switch to dense solver if requested modes exceed 3% of dimension
     use_dense_solver = (s > 0.03 * m);
     
-    % Universal ARPACK options: Silences diagnostic output across all MATLAB versions.
+    % Universal eigs options: Silences diagnostic output across all MATLAB versions.
     % We strictly avoid 'opts.issym' to prevent modern deprecation warnings.
     opts.disp = 0;
     
@@ -100,7 +101,7 @@ function [V, D] = eigs(X, s)
             [VS, DS_vec] = eig(TS, 'vector');
             [VD, DD_vec] = eig(TD, 'vector');
         else
-            % Force exact numerical symmetry for ARPACK stability
+            % Force exact numerical symmetry for iterative solver stability
             TS = (TS + TS') * 0.5;
             TD = (TD + TD') * 0.5;
             [VS, DS_mat] = eigs(TS, s, 'LM', opts); DS_vec = diag(DS_mat);
@@ -145,7 +146,7 @@ function [V, D] = eigs(X, s)
             [V_SD, D_SD_vec] = eig(SD, 'vector');
             [V_DD, D_DD_vec] = eig(DD, 'vector');
         else
-            % Force exact numerical symmetry for ARPACK stability
+            % Force exact numerical symmetry for iterative solver stability
             SS = (SS + SS.') * 0.5;
             DS = (DS + DS.') * 0.5;
             SD = (SD + SD.') * 0.5;
