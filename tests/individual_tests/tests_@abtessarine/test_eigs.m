@@ -3,8 +3,9 @@
 % Target Function: eigs.m (Subset Spectral Decomposition)
 % =========================================================================
 % This script verifies the extraction of dominant eigen-pairs. It validates
-% the hybrid routing (ARPACK vs LAPACK), checks the subset matching against
-% the full spectral solver, and enforces symmetry-based convergence safety.
+% the hybrid routing (iterative eigs solver vs LAPACK), checks the subset 
+% matching against the full spectral solver, and enforces symmetry-based 
+% convergence safety.
 % =========================================================================
 
 clear; clc;
